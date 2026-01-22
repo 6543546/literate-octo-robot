@@ -1,0 +1,48 @@
+[build]
+  # لا يوجد عملية بناء مطلوبة لموقع ساكن
+  # يتم خدمة جميع الملفات كما هي
+  publish = "."
+
+[dev]
+  # تشغيل محلي للموقع
+  command = "npm start"
+  port = 3000
+
+# تكوين معالجة النماذج
+[build.processing.html]
+  pretty_urls = true
+
+# إعادة التوجيه والقواعد
+[[redirects]]
+  from = "/*"
+  to = "index.html"
+  status = 200
+
+# إعادة توجيه النموذج إلى صفحة النجاح
+[[redirects]]
+  from = "/success"
+  to = "/success.html"
+  status = 200
+
+# تكوين رؤوس HTTP
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    X-XSS-Protection = "1; mode=block"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Cache-Control = "public, max-age=3600"
+
+# تكوين خاص بملفات HTML (لا تخزين مؤقت)
+[[headers]]
+  for = "/*.html"
+  [headers.values]
+    Cache-Control = "max-age=0, no-cache, no-store, must-revalidate"
+
+# تكوين الأشكال - يتم إرسال البيانات إلى success.html
+[[headers]]
+  for = "/"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+
